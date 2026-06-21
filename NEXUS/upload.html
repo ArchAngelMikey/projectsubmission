@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload — NEXUS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <span class="logo-mark">N</span>
+    NEXUS
+  </a>
+
+  <nav class="links">
+    <a href="index.html">Home</a>
+    <a href="library.html">Library</a>
+    <a href="upload.html">Upload</a>
+  </nav>
+</header>
+
+<section class="section">
+
+  <h2>Staging area</h2>
+  <p class="section-sub muted">Drop files here, then commit them to a folder when you're ready.</p>
+
+  <div id="dropZone" class="drop-zone" style="margin-top:24px;">
+    <h3>📁 Drag &amp; drop files here</h3>
+    <p class="muted">or click below to choose files</p>
+    <input type="file" id="fileInput" multiple>
+  </div>
+
+  <h2 style="margin-top:48px;">Staged files</h2>
+  <div id="staging" style="margin-top:16px;"></div>
+
+</section>
+
+<!-- COMMIT MODAL -->
+<div id="commitModal" class="modal">
+  <div class="modal-box">
+    <h3>Commit file to…</h3>
+    <p class="muted">Choose a destination folder</p>
+
+    <button onclick="confirmCommit('notes')">📘 Notes</button>
+    <button onclick="confirmCommit('ai')">🧠 AI Research</button>
+    <button onclick="confirmCommit('business')">💼 Business Plan</button>
+
+    <button class="close" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

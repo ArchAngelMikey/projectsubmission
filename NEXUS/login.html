@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — NEXUS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <span class="logo-mark">N</span>
+    NEXUS
+  </a>
+
+  <nav class="links">
+    <a href="index.html">Home</a>
+    <a href="library.html">Library</a>
+    <a href="upload.html">Upload</a>
+  </nav>
+</header>
+
+<section class="auth-shell">
+  <div class="auth-box">
+    <span class="logo-mark" style="display:flex;">N</span>
+    <h2>Welcome to NEXUS</h2>
+    <p class="auth-sub muted">Log in to access your library</p>
+
+    <label class="field-label" for="email">Email</label>
+    <input id="email" type="email" placeholder="you@example.com">
+
+    <label class="field-label" for="password">Password</label>
+    <input id="password" type="password" placeholder="••••••••">
+
+    <button onclick="loginUser()">Log in</button>
+    <button class="secondary-action" onclick="signupUser()">Create an account</button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+
+<script>
+function loginUser() {
+  login(
+    document.getElementById("email").value,
+    document.getElementById("password").value
+  );
+}
+
+function signupUser() {
+  signup(
+    document.getElementById("email").value,
+    document.getElementById("password").value
+  );
+}
+</script>
+
+</body>
+</html>

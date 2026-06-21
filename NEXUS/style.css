@@ -1,0 +1,563 @@
+/* =========================================================
+   NEXUS — design tokens
+   Concept: a "registry" for your files — paper ledger meets
+   git-style commit log. Serif display for authority, mono
+   for anything that behaves like data (ids, sizes, times).
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: #11141B;
+  --ink-soft: #3A3F4B;
+  --muted: #6B7280;
+  --paper: #FAF9F6;
+  --paper-raised: #FFFFFF;
+  --line: #E3E1DA;
+  --accent: #2D4FFF;
+  --accent-ink: #1B33B8;
+  --accent-wash: #EEF1FF;
+  --good: #1F8A5F;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(17,20,27,0.04), 0 8px 24px rgba(17,20,27,0.05);
+  --shadow-hover: 0 10px 30px rgba(45,79,255,0.14);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+a { color: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+
+p { color: var(--ink-soft); margin: 0; }
+
+.muted { color: var(--muted); }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* =========================================================
+   NAV
+========================================================= */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+nav.links { display: flex; gap: 28px; }
+
+nav.links a,
+.nav nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: 0.15s;
+}
+
+.nav nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 50px;
+  align-items: center;
+  padding: 84px 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.hero h1 {
+  font-size: 50px;
+  line-height: 1.08;
+  max-width: 9.5em;
+}
+
+.hero p.lede {
+  color: var(--ink-soft);
+  font-size: 18px;
+  max-width: 30em;
+  margin-top: 18px;
+}
+
+/* signature element: the commit ledger card */
+.ledger {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.ledger-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.ledger-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.ledger-row:last-child { border-bottom: none; }
+
+.ledger-hash {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--good);
+  flex-shrink: 0;
+}
+
+.ledger-msg { color: var(--ink); font-weight: 500; }
+.ledger-dest {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   CTA BUTTONS
+========================================================= */
+.cta { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14.5px;
+  transition: 0.18s ease;
+  border: 1px solid transparent;
+}
+
+.btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn.primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+.btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn.secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+/* =========================================================
+   STATS STRIP
+========================================================= */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+
+.stats > div {
+  flex: 1;
+  text-align: center;
+  padding: 22px 12px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  border-right: 1px solid var(--line);
+  font-family: var(--font-mono);
+}
+.stats > div:last-child { border-right: none; }
+
+/* =========================================================
+   SECTIONS / STEPS
+========================================================= */
+.section {
+  padding: 64px 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.section h2 { font-size: 30px; margin-bottom: 6px; }
+.section .section-sub { margin-top: 8px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  margin-top: 36px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.step {
+  background: var(--paper-raised);
+  padding: 28px 24px;
+  border: none;
+  border-radius: 0;
+}
+
+.step .step-no {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-ink);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.step h3 { font-size: 19px; margin-bottom: 8px; }
+.step p { font-size: 14.5px; }
+
+/* =========================================================
+   AUTH
+========================================================= */
+.auth-shell {
+  min-height: calc(100vh - 65px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(circle at 18% 20%, var(--accent-wash), transparent 45%),
+    var(--paper);
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 360px;
+  margin: 0;
+  padding: 36px 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.auth-box .logo-mark { margin: 0 auto 18px; }
+
+.auth-box h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.auth-box .auth-sub {
+  text-align: center;
+  font-size: 13.5px;
+  margin-bottom: 26px;
+}
+
+.field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  display: block;
+  margin: 14px 0 6px;
+}
+
+input {
+  width: 100%;
+  padding: 11px 13px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  background: var(--paper);
+  transition: 0.15s;
+}
+
+input:focus { border-color: var(--accent); background: var(--paper-raised); }
+
+.auth-box button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.auth-box button.secondary-action {
+  background: transparent;
+  color: var(--accent-ink);
+  margin-top: 8px;
+}
+.auth-box button.secondary-action:hover { background: var(--accent-wash); }
+
+/* =========================================================
+   GENERIC BUTTONS (fallback for any unstyled <button>)
+========================================================= */
+button {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+button:hover { background: var(--accent); }
+
+/* =========================================================
+   UPLOAD PAGE
+========================================================= */
+.drop-zone {
+  padding: 64px 30px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: var(--paper-raised);
+  transition: 0.2s;
+}
+
+.drop-zone h3 { font-size: 20px; margin-bottom: 6px; }
+.drop-zone p { margin-top: 4px; font-size: 14px; }
+
+.drop-zone:hover,
+.drop-zone.active {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.drop-zone input[type="file"] {
+  width: auto;
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  margin-top: 18px !important;
+}
+
+#staging { margin-top: 4px; }
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-top: 10px;
+  background: var(--paper-raised);
+}
+
+.file-item b { font-weight: 600; font-size: 14.5px; }
+.file-item small {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.file-item div:last-child { display: flex; gap: 8px; flex-shrink: 0; }
+
+.file-item button {
+  padding: 7px 12px;
+  font-size: 13px;
+  background: var(--ink);
+}
+.file-item button:hover { background: var(--accent); }
+.file-item button:last-child { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.file-item button:last-child:hover { color: #C0392B; border-color: #C0392B; background: transparent; }
+
+/* =========================================================
+   MODAL
+========================================================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(17,20,27,0.45);
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.modal-box {
+  background: var(--paper-raised);
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+.modal-box h3 { font-size: 18px; }
+.modal-box p { margin-top: 6px; font-size: 13.5px; }
+
+.modal-box button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  padding-left: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.modal-box button:hover { background: var(--accent-wash); border-color: var(--accent); color: var(--accent-ink); }
+
+.close {
+  background: transparent !important;
+  color: var(--muted) !important;
+  text-align: center !important;
+  border: none !important;
+  margin-top: 16px !important;
+}
+.close:hover { color: var(--ink) !important; background: transparent !important; }
+
+/* =========================================================
+   LIBRARY PAGE
+========================================================= */
+.folder {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+}
+
+.folder h3 {
+  font-size: 15px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.folder .file-item { margin-top: 12px; }
+.folder .file-item:first-of-type { margin-top: 14px; }
+
+.empty-note {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--muted);
+  padding: 24px 0;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  margin-top: 18px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 40px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; padding: 56px 24px; }
+  .hero h1 { font-size: 36px; max-width: none; }
+  .nav { padding: 14px 20px; }
+  nav.links, .nav nav { gap: 16px; }
+  .stats { flex-wrap: wrap; }
+  .stats > div { flex: 1 1 50%; border-right: none; border-bottom: 1px solid var(--line); }
+  .section { padding: 48px 22px; }
+}
